@@ -1,4 +1,6 @@
-If you need to use services in your activities, don't create instances. Instead, use dependency injection provided by Dagger.
+If you need to use services in your activities or fragments, don't create instances. Instead, use dependency injection provided by Dagger.
+
+This article provides a tutorial for activities, but it's the same for fragments.
 
 First of all, your activity needs to extend `dagger.android.DaggerActivity`. This way you don't have to write the code to initiate the injection yourself.
 
