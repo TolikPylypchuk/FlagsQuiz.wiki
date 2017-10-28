@@ -2,7 +2,11 @@ If you need to use services in your activities or fragments, don't create instan
 
 This article provides a tutorial for activities, but it's the same for fragments.
 
-First of all, your activity needs to extend `dagger.android.DaggerActivity`. This way you don't have to write the code to initiate the injection yourself.
+First of all, your activity needs to extend `dagger.android.DaggerActivity`. This way you don't have to write the code to initiate the injection yourself. If you are already extending a specialized activity class, then add this line to the `onCreate()` method (before calling `super.onCreate`):
+
+```java
+AndroidInjection.inject(this);
+```
 
 Secondly, have the services as fields in your activity class. Dagger cannot inject private fields, and because non-private fields are evil, you also have to implement a setter for the field.
 
